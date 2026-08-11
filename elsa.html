@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Elsa Lailatul Ramadhani!</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --gold-primary: #ffd700;
+            --gold-light: #fff5c0;
+            --gold-dark: #b8860b;
+            --rose-gold: #ffb6c1;
+            --bg-dark: #08060a;
+            --card-glass: rgba(20, 15, 25, 0.75);
+            --border-gold: rgba(255, 215, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Fireworks Canvas Overlay */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Ambient Glowing Lights Background */
+        .bg-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, rgba(255, 105, 180, 0.08) 40%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        /* Main Luxury Card */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            max-width: 750px;
+            width: 100%;
+            background: var(--card-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 55px 40px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2), 0 30px 90px rgba(0, 0, 0, 0.9);
+            animation: cardAppear 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Ornamental Header */
+        .crown {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px var(--gold-primary));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        .sub-header {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 5px;
+            font-size: 0.85rem;
+            color: var(--rose-gold);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .title-hb {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Metallic Shimmering Name */
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff5c0 0%, #ffd700 30%, #ff8c00 70%, #fff5c0 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Divider Ornament */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px auto 35px auto;
+            width: 70%;
+        }
+
+        .divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .divider .star {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        /* Heartfelt Wishes Section */
+        .wishes-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .wishes-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #f0e6f5;
+            font-weight: 300;
+        }
+
+        .wishes-text p {
+            margin-bottom: 18px;
+        }
+
+        .wishes-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-text {
+            color: var(--gold-light);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* Interactive Buttons Action */
+        .action-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            position: relative;
+            border: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            padding: 18px 38px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            overflow: hidden;
+        }
+
+        .btn-grand {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-grand:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.7);
+            background: linear-gradient(135deg, #fff5c0 0%, #ffd700 100%);
+        }
+
+        .btn-music {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid var(--border-gold);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-music:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            .card-container { padding: 40px 20px; }
+            .name { font-size: 3.6rem; }
+            .title-hb { font-size: 1.3rem; }
+            .wishes-text { font-size: 0.95rem; line-height: 1.8; }
+            .action-group { flex-direction: column; gap: 12px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fireworks Canvas & Background Glow -->
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="bg-glow"></div>
+
+    <!-- Audio Element (Instrumental Piano Background) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Luxury Card -->
+    <div class="card-container">
+        <div class="crown">👑</div>
+        <div class="sub-header">Momen Istimewa & Penuh Keberkahan</div>
+        <div class="title-hb">HAPPY BIRTHDAY</div>
+        
+        <h1 class="name">Elsa Lailatul Ramadhani</h1>
+        
+        <div class="divider">
+            <div class="line"></div>
+            <div class="star">✦</div>
+            <div class="line"></div>
+        </div>
+
+        <div class="wishes-container">
+            <div class="wishes-text">
+                <p>
+                    Selamat Ulang Tahun, <span class="highlight-text">Elsa Lailatul Ramadhani</span>. 
+                    Hari ini bukan sekadar pergantian usia, tetapi perayaan atas hadirnya jiwa yang indah dan penuh kehangatan di dunia ini.
+                </p>
+                <p>
+                    Terima kasih telah bertahan sejauh ini, tumbuh menjadi sosok yang luar biasa, dan selalu menyebarkan kebaikan serta kebahagiaan bagi orang-orang di sekitarmu.
+                </p>
+                <p>
+                    Semoga di setiap helai napas usiamu yang baru, Allah melimpahkan kesehatan, kedamaian hati, dan keberkahan yang tak pernah putus. Semoga setiap doa yang kau bisikkan dalam diam segera menemukan jalan terbaik untuk diijabah. 
+                </p>
+                <p class="highlight-text">
+                    "Tetaplah bersinar bagai rembulan di malam hari, anggun dan selalu memberi penyejuk bagi siapa saja yang mengenalmu." ✨🌸
+                </p>
+            </div>
+        </div>
+
+        <div class="action-group">
+            <button class="btn btn-grand" onclick="launchFireworks()">
+                🎆 Pesta Kembang Api
+            </button>
+            <button class="btn btn-music" id="music-btn" onclick="toggleMusic()">
+                🎵 Putar Musik
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Real-time Fireworks Animation Engine
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Firework {
+            constructor(sx, sy, tx, ty) {
+                this.x = sx;
+                this.y = sy;
+                this.sx = sx;
+                this.sy = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
+                this.distanceTraveled = 0;
+                this.coordinates = [];
+                this.coordinateCount = 3;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.atan2(ty - sy, tx - sx);
+                this.speed = 3;
+                this.acceleration = 1.05;
+                this.brightness = Math.random() * 50 + 50;
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.acceleration;
+                const vx = Math.cos(this.angle) * this.speed;
+                const vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = Math.hypot(this.x - this.sx, this.y - this.sy);
+
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    createParticles(this.tx, this.ty);
+                    fireworks.splice(index, 1);
+                } else {
+                    this.x += vx;
+                    this.y += vy;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsl(${Math.random() * 60 + 10}, 100%, ${this.brightness}%)`;
+                ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.coordinates = [];
+                this.coordinateCount = 5;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 10 + 1;
+                this.friction = 0.95;
+                this.gravity = 1;
+                this.hue = Math.random() * 60 + 10; // Gold, Red, Pink spectrum
+                this.brightness = Math.random() * 50 + 50;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.01;
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= this.decay) {
+                    particles.splice(index, 1);
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`;
+                ctx.stroke();
+            }
+        }
+
+        function createParticles(x, y) {
+            let particleCount = 60;
+            while (particleCount--) {
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function animateFireworks() {
+            requestAnimationFrame(animateFireworks);
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter';
+
+            let i = fireworks.length;
+            while (i--) {
+                fireworks[i].draw();
+                fireworks[i].update(i);
+            }
+
+            let j = particles.length;
+            while (j--) {
+                particles[j].draw();
+                particles[j].update(j);
+            }
+        }
+
+        function launchFireworks() {
+            // Trigger Fireworks Sequence
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sx = canvas.width / 2;
+                    const sy = canvas.height;
+                    const tx = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+                    const ty = Math.random() * (canvas.height * 0.5);
+                    fireworks.push(new Firework(sx, sy, tx, ty));
+                }, i * 300);
+            }
+
+            // Confetti Blast Overlay
+            const colors = ['#ffd700', '#ffb6c1', '#ffffff', '#ff8c00', '#e6e6fa'];
+            confetti({
+                particleCount: 120,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: colors,
+                scalar: 1.2
+            });
+        }
+
+        // Music Toggle Function
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = "🎵 Putar Musik";
+            } else {
+                music.play().then(() => {
+                    musicBtn.innerHTML = "⏸️ Hentikan Musik";
+                }).catch(() => {
+                    alert("Klik layar sekali lagi untuk mengizinkan musik diputar.");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Initialize On Load
+        window.onload = () => {
+            animateFireworks();
+            setTimeout(launchFireworks, 500);
+        };
+    </script>
+</body>
+</html>
